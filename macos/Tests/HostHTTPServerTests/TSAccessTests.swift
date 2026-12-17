@@ -3,6 +3,23 @@ import XCTest
 @testable import TailRemote
 
 final class TSAccessTests: XCTestCase {
+    func testLaptopDirectoryRequiresSameAccountAndExcludesUnrelatedPeers() throws {
+        let data = Data("""
+        {"BackendState":"Running",
+         "Self":{"ID":"mac","OS":"macOS","Online":true,"UserID":42,"DNSName":"studio.example.ts.net.","TailscaleIPs":["100.64.1.1"]},
+         "Peer":{
+           "p":{"ID":"phone","OS":"iOS","Online":true,"UserID":42,"DNSName":"phone.example.ts.net.","TailscaleIPs":["100.64.1.2"]},
+           "b":{"ID":"book","OS":"macOS","Online":false,"UserID":42,"DNSName":"book.example.ts.net.","TailscaleIPs":["100.64.1.3"]},
+           "x":{"ID":"other","OS":"linux","Online":true,"UserID":43,"DNSName":"other.example.ts.net.","TailscaleIPs":["100.64.1.4"]}
+         }}
+        """.utf8)
+        let directory = try XCTUnwrap(TSAccess.directory(data: data, from: "100.64.1.2"))
+        XCTAssertEqual(directory.source, "studio.example.ts.net")
+        XCTAssertEqual(directory.computers, ["studio.example.ts.net": "100.64.1.1", "book.example.ts.net": "100.64.1.3"])
+        XCTAssertNil(try TSAccess.directory(data: data, from: "100.64.1.4"))
+        XCTAssertNil(try TSAccess.directory(data: data, from: "100.64.1.5"))
+    }
+
     private var tempDir: URL!
 
     override func setUpWithError() throws {

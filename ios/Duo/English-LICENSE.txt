@@ -1,0 +1,8 @@
+English.txt is adapted from the English OpenSubtitles 2018 frequency list
+by Hermit Dave and contributors, based on OPUS OpenSubtitles2018.
+https://github.com/hermitdave/FrequencyWords/blob/master/content/2018/en/en_50k.txt
+https://opus.nlpl.eu/OpenSubtitles2018.php
+Filtered to common alphabetic words, with numerical counts removed and
+additional computer terminology. This adapted list is distributed under
+Creative Commons Attribution-ShareAlike 4.0 International.
+https://creativecommons.org/licenses/by-sa/4.0/

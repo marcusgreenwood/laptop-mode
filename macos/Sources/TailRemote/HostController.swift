@@ -1,6 +1,5 @@
 import AppKit
 import IOKit
-import ServiceManagement
 
 @MainActor
 final class HostController {
@@ -12,6 +11,7 @@ final class HostController {
         }
         return "desktop"
     }()
+    let serviceStatus = ServiceStatusCache()
     let displays = PlatformDisplays()
     let transfer = PlatformTransfer()
     let dropProbe = DropTargetProbe()
@@ -136,6 +136,12 @@ final class HostController {
         do {
             let response: Any
             switch (req.method, req.path) {
+            case ("GET", "/api/laptop-hosts"):
+                guard !req.direct, !req.local, let client = req.clientIP,
+                      let directory = try await TSAccess.directory(from: client) else {
+                    return .error("Same Tailscale account required.", status: 403)
+                }
+                response = ["source": directory.source, "computers": directory.computers] as [String: Any]
             case ("GET", "/api/device"):
                 var devicePayload: [String: Any] = [
                     "service": "tailremote",
@@ -163,7 +169,7 @@ final class HostController {
                     "networkError": networkError as Any, "displayError": displayError as Any,
                     "screenRecording": permissions["screen"] ?? false,
                     "accessibility": permissions["control"] ?? false,
-                    "launchAtLogin": SMAppService.mainApp.status == .enabled,
+                    "launchAtLogin": serviceStatus.current().launchAtLogin,
                     "connections": media.sessionCount, "sessions": await media.sessionSummaries(),
                     "displays": displays.list(),
                     "codecs": media.supportedCodecs, "localSettings": req.local,

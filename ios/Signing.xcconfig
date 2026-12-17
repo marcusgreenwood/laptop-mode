@@ -1,0 +1,2 @@
+// Local Xcode signing settings stay outside source control.
+#include? "Signing.local.xcconfig"

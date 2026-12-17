@@ -1,3 +1,17 @@
+# Laptop Mode
+
+<img src="ios/Duo/Assets.xcassets/Brand.imageset/Brand.png" width="88" alt="Laptop app icon" />
+
+Laptop is an iPhone remote desktop client for [TailRemote](https://github.com/LewisOrton/tailremote). On a partially folded iPhone, the desktop stays above the hinge and the keyboard and trackpad share the lower screen. Flat layouts use the native iOS keyboard.
+
+- [Build Laptop in Xcode, connect and test](ios/README.md)
+- [Discover computers on your Tailscale account](ios/README.md#finding-computers)
+- [Optional discovery helper for the vendor-signed Mac app](ios/Tools/README.md)
+
+This repository includes the upstream host and web viewer, the iOS client, and Mac host changes. The TailRemote downloads and release information below belong to the upstream project.
+
+---
+
 <div align="center">
 
 <br />
@@ -57,6 +71,8 @@
 <br />
 
 ## Quick Start
+
+**[Laptop for iPhone](ios/README.md)** adds a native trackpad and the iOS system keyboard with Apple Dictation to the Tailscale viewer.
 
 Ask your agent to install it:
 

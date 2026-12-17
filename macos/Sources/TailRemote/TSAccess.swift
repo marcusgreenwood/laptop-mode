@@ -64,6 +64,7 @@ struct TSAccess: Sendable {
     struct Node: Sendable {
         let ID: String
         let DNSName: String
+        let owner: UInt64?
         let OS: String
         let Online: Bool
         let Active: Bool?
@@ -79,6 +80,7 @@ struct TSAccess: Sendable {
                   let online = JSONObject.bool(dict, "Online") else { return nil }
             self.ID = id
             self.DNSName = dns
+            self.owner = dict["UserID"] as? UInt64
             self.OS = os
             self.Online = online
             self.Active = JSONObject.bool(dict, "Active")
@@ -227,6 +229,32 @@ struct TSAccess: Sendable {
 
     static func connectionPath(for viewerID: String) async -> String? {
         await pathCache.path(for: viewerID)
+    }
+
+    struct Directory: Sendable {
+        let source: String
+        let computers: [String: String]
+    }
+
+    static func directory(from clientIP: String) async throws -> Directory? {
+        try await Task.detached(priority: .utility) {
+            try directory(data: run(executable(), ["status", "--json"]), from: clientIP)
+        }.value
+    }
+
+    static func directory(data: Data, from clientIP: String) throws -> Directory? {
+        let state = try State(data: data)
+        guard state.BackendState == "Running", let me = state.Self,
+              let owner = me.owner, owner > 0, let peers = state.Peer?.values,
+              peers.contains(where: { $0.owner == owner && $0.TailscaleIPs?.contains(clientIP) == true }),
+              let source = me.url?.host else { return nil }
+        var computers: [String: String] = [:]
+        for node in [me] + Array(peers) where node.owner == owner && ["macOS", "linux", "windows"].contains(node.OS) {
+            if let host = node.url?.host, let ip = node.TailscaleIPs?.first(where: { !$0.contains(":") }) {
+                computers[host] = ip
+            }
+        }
+        return Directory(source: source, computers: computers)
     }
 
     static func peers() async throws -> [Node] {

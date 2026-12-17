@@ -261,8 +261,12 @@ final class HubViewModel {
             let perms = PlatformPermissions.status()
             screenRecording = perms["screen"] ?? false
             accessibility = perms["control"] ?? false
-            launchAtLogin = SMAppService.mainApp.status == .enabled
-            lockScreenAccess = PrivilegedDaemonService.isEnabled
+            let services = host.serviceStatus.current { [weak self] result in
+                self?.launchAtLogin = result.launchAtLogin
+                self?.lockScreenAccess = result.lockScreenAccess
+            }
+            launchAtLogin = services.launchAtLogin
+            lockScreenAccess = services.lockScreenAccess
             let prevConnections = connections
             connections = host.media.sessionCount
             if prevConnections == 0 && connections > 0 {
@@ -494,6 +498,7 @@ final class HubViewModel {
             } catch {
                 NSLog("TailRemote login item: %@", error.localizedDescription)
             }
+            self.host.serviceStatus.invalidate()
             self.refreshLocal()
         }
     }
@@ -506,6 +511,7 @@ final class HubViewModel {
             } catch {
                 NSLog("TailRemote daemon: %@", error.localizedDescription)
             }
+            self.host.serviceStatus.invalidate()
             self.refreshLocal()
         }
     }
