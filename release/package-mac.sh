@@ -40,4 +40,5 @@ for path in Path('site/downloads').glob('*.zip'):
         assert archive.testzip() is None
         assert not any(n.endswith(('pair.key','.p8','.mobileprovision','control-pair.json','.xcconfig','.pem')) for n in archive.namelist())
 PY
+git archive --format=zip --prefix=Laptop-Mode/ -o site/downloads/Laptop-Mode-1.0-source.zip HEAD
 (cd site/downloads && shasum -a 256 *.zip > SHA256SUMS.txt)
