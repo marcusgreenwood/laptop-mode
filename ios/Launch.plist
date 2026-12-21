@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+<key>CFBundleURLTypes</key><array><dict><key>CFBundleURLSchemes</key><array><string>laptopmode</string></array></dict></array>
+<key>BatteryGroup</key><string>$(AppIdentifierPrefix)$(LAPTOP_BUNDLE_ID).Battery</string>
+    <key>NSCameraUsageDescription</key><string>Scan a Mac pairing code or capture a photo or short video to send to your paired Mac.</string>
+    <key>NSSupportsLiveActivities</key>
+    <true/>
+    <key>CADisableMinimumFrameDurationOnPhone</key>
+    <true/>
+    <key>UILaunchScreen</key>
+    <dict>
+        <key>UIColorName</key>
+        <string>LaunchBlack</string>
+    </dict>
+</dict>
+</plist>

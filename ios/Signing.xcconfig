@@ -1,2 +1,3 @@
+LAPTOP_BUNDLE_ID = local.tailremote.Duo
 // Local Xcode signing settings stay outside source control.
 #include? "Signing.local.xcconfig"

@@ -41,7 +41,7 @@ final class IdleClock: ObservableObject {
     }
 }
 
-// Observe touches reaching WebKit and UIKit without recognizing a gesture
+// Observe touches reaching UIKit without recognizing a gesture
 // or competing with taps, swipes, and long presses on the trackpad.
 struct ActivityMonitor: UIViewRepresentable {
     let clock: IdleClock
@@ -79,19 +79,20 @@ struct ActivityMonitor: UIViewRepresentable {
 }
 
 struct IdleScreen: View {
+    @AppStorage(SaverStyle.key) private var style = SaverStyle.toasters
     let mode: IdleSchedule.Mode
     let wake: () -> Void
 
     var body: some View {
         ZStack {
             Color.black
-            if mode == .toasters { FlyingToasters().allowsHitTesting(false) }
+            if mode == .screensaver { SaverAnimation(style: style).allowsHitTesting(false) }
         }
         .ignoresSafeArea()
         .contentShape(Rectangle())
         .onTapGesture(perform: wake)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(mode == .black ? "Screen off" : "Flying toasters")
+        .accessibilityLabel(mode == .black ? "Screen off" : style.rawValue)
         .accessibilityHint("Tap to return")
         .accessibilityAddTraits(.isButton)
         .accessibilityAction { wake() }

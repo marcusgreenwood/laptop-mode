@@ -1,0 +1,12 @@
+{
+  "product": "Laptop Mode",
+  "purchase": "paid-download",
+  "baseTerritory": "GBR",
+  "currency": "GBP",
+  "price": "0.99",
+  "availability": "all eligible territories",
+  "otherTerritories": "Apple automatically equalised prices",
+  "subscriptions": [],
+  "inAppPurchases": [],
+  "status": "requested, pending App Store Connect"
+}

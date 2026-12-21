@@ -1,13 +1,13 @@
 import Foundation
 
 struct IdleSchedule: Equatable {
-    enum Mode { case desktop, toasters, black }
+    enum Mode { case desktop, screensaver, black }
     let saver: Int
     let off: Int
 
     func mode(after seconds: TimeInterval) -> Mode {
         if off > 0 && seconds >= Double(off) { return .black }
-        if saver > 0 && seconds >= Double(saver) { return .toasters }
+        if saver > 0 && seconds >= Double(saver) { return .screensaver }
         return .desktop
     }
 

@@ -1,13 +1,21 @@
 .build/
 .swiftpm/
-macos/.build/
-macos/.swiftpm/
-macos/dist/
 .DS_Store
 __pycache__/
 dist/
-tailrtc/.deps/
 xcuserdata/
 
 ios/Signing.local.xcconfig
 LaptopHosts.json
+.wrangler/
+site/downloads/
+*.p8
+*.p12
+*.mobileprovision
+*.xcarchive/
+*.ipa
+pair.key
+control-pair.json
+LaptopPair.json
+DeskDivePair.json
+/wrangler.jsonc

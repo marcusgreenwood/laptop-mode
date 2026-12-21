@@ -1,9 +1,9 @@
 import Foundation
 import Network
 
-// During a MagicDNS outage, let WebKit connect to the last verified tailnet
+// During a MagicDNS outage, let URLSession connect to the last verified tailnet
 // address. The original URL, SNI, certificate checks and HTTPS origin stay
-// with WebKit. The loopback listener accepts only this Mac's CONNECT request.
+// with URLSession. The loopback listener accepts only this Mac's CONNECT request.
 final class TailnetRoute {
     private let listener: NWListener
     private let queue = DispatchQueue(label: "Laptop.TailnetRoute")
@@ -51,7 +51,7 @@ final class TailnetRoute {
             guard let self, clients.count < 16 else { client.cancel(); return }
             let id = ObjectIdentifier(client)
             clients[id] = client
-            let upstream = NWConnection(host: .ipv4(address), port: 7443, using: .tcp)
+            let upstream = NWConnection(host: .ipv4(address), port: 8443, using: .tcp)
             client.stateUpdateHandler = { [weak self] state in
                 switch state {
                 case .failed, .cancelled:
@@ -80,7 +80,7 @@ final class TailnetRoute {
                 readRequest(client, upstream, request)
                 return
             }
-            guard request.starts(with: Data("CONNECT \(host):7443 HTTP/1.1\r\n".utf8)) else {
+            guard request.starts(with: Data("CONNECT \(host):8443 HTTP/1.1\r\n".utf8)) else {
                 client.cancel()
                 return
             }

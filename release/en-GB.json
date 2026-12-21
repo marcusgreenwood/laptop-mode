@@ -1,0 +1,17 @@
+{
+  "name": "Laptop Mode",
+  "subtitle": "Remote desktop & trackpad",
+  "version": "1.0",
+  "build": "1",
+  "bundleID": "dev.ubio.LaptopMode",
+  "primaryCategory": "Productivity",
+  "secondaryCategory": "Utilities",
+  "marketingURL": "https://laptopmode.ubio.dev/",
+  "privacyURL": "https://laptopmode.ubio.dev/privacy.html",
+  "supportURL": "https://laptopmode.ubio.dev/support.html",
+  "supportEmail": "mg@ub.io",
+  "keywords": "mac,keyboard,control,screen,sharing,mouse,swipe,dictation,monitor,display,shortcuts,workspace",
+  "promotionalText": "Pair by QR code, bring your Mac Dock to your iPhone and pick up where you left off with a desktop sized for your phone.",
+  "description": "Control your own Mac from your iPhone. Open an app from the Dock, scroll through a document or finish a sentence with the keyboard and trackpad.\n\nLaptop Mode is a one-time purchase. There is no Laptop Mode subscription or account. A live connection requires a Mac you control, the companion host and Tailscale on both devices. Check the setup guide before buying.\n\nPAIR YOUR MAC\nOpen Pair iPhone in the Mac menu bar. Scan the QR code or enter the Mac address and six digits. Each phone has separate access you can revoke from the Mac.\n\nMOVE AROUND YOUR DESKTOP\nPinch to zoom, scroll with two fingers and switch Spaces with a swipe. Hold a Dock icon for windows and commands. Choose a desktop size for this iPhone or limit video resolution on slower connections.\n\nTYPE YOUR WAY\nUse the iOS keyboard, swipe English words or dictate. Save shortcuts by app in Workspace. Use Siri or Shortcuts to type into a focused Mac field. This sends Return, which can submit a message or run a command.\n\nTRY THE CONTROLS OFFLINE\nPractise typing and moving the pointer in the built-in scratchpad without connecting a computer.\n\nREQUIREMENTS\nKeep your Mac awake and grant the host Screen Recording and Accessibility. Set up a private Tailscale network with HTTPS and MagicDNS. Third-party services may have their own fees. Voice apps require a compatible Mac app and audio driver. Optional AI Actions require a separately configured Mac helper, an account with the provider and permission to share task content and screenshots.",
+  "copyright": "2026 Marcus Greenwood"
+}

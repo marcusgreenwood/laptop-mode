@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laptop Mode — Your Mac, within reach</title>
+<meta name="description" content="Control your Mac from your iPhone over Tailscale. See the desktop, swipe to type and use a trackpad on your phone.">
+<link rel="icon" href="assets/icon.png"><link rel="stylesheet" href="style.css?v=14"><script src="site.js?v=14" defer></script>
+</head><body>
+<header class="wrap"><a class="brand" href="index.html"><img alt="" src="assets/icon.png" width="38" height="38">Laptop Mode</a>
+<nav><a href="#controls">Features</a><a href="#actions">Voice</a><a href="#setup">Install</a><a href="support.html">Support</a></nav>
+<a class="small button" href="#setup">Get started <span>↗</span></a></header>
+<main>
+<section class="hero wrap">
+<div class="pitch"><div class="eyebrow"><i></i> Remote desktop for iPhone</div>
+<h1>Your Mac,<br><em>within reach.</em></h1>
+<p>Use your Mac’s Dock, swipe to type or ask Siri to send a sentence. Your iPhone connects to your own Mac over Tailscale.</p>
+<div class="actions"><a class="button" href="downloads/Laptop-Mode-Host-1.0.zip" download>Download for Mac <span>↓</span></a><a class="text-link" href="#setup">Installation guide</a></div>
+<small>Mac host 1.0 · Apple silicon · macOS 14+ · 15.6 MB<br>Requires the separate iPhone app, currently in preview.</small></div>
+<div class="scene" data-view="laptop" data-family="duo" data-keys="on" role="group" aria-label="Explore screen modes">
+<div class="stage" aria-hidden="true">
+<div class="shadow"></div>
+<div class="device">
+  <div class="lid">
+    <div class="screen">
+      <div class="desktop">
+        <div class="bar"><b>✦ &nbsp; Studio</b> &nbsp; File &nbsp; Edit &nbsp; View <span>◕ &nbsp; 9:41</span></div>
+        <div class="editor">
+          <div class="tools"><div class="dots"><b></b><b></b><b></b></div><b>style.css</b><span>● &nbsp;Live preview</span></div>
+          <div class="source">
+            <div><b>.poster</b> {</div>
+            <div>  --paper: <i>#ffd578</i>;</div>
+            <div>  --ink: <i>#5421bc</i>;</div>
+            <div>}</div>
+            <div><b>.bloom</b> {</div>
+            <div>  rotate: <i>15deg</i>;</div>
+            <div>}</div>
+            <div class="extra"><b>.title</b> {</div>
+            <div class="extra">  font-weight: 600;</div>
+            <div class="extra">}</div>
+          </div>
+          <div class="poster">
+            <strong>Forma.</strong><span>↗</span>
+            <svg class="bloom" viewBox="-50 -50 100 100"></svg>
+            <small>Design festival</small>
+          </div>
+        </div>
+        <svg class="cursor" viewBox="0 0 28 32"><path d="M3 2 25 19H15l4 9-5 2-4-10-7 7Z" fill="#12111c" stroke="white" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+  </div>
+  <div class="base">
+    <div class="screen"></div>
+    <div class="deck">
+      <div id="keys"></div>
+      <div class="side">
+        <div class="pad-controls"></div>
+        <div id="pad">
+          <div class="contact"><span class="finger"></span><span class="finger"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+<div class="choices">
+  <div role="group" aria-label="Device">
+    <button data-family-choice="duo" aria-pressed="true">iPhone Duo</button>
+    <button data-family-choice="phone" aria-pressed="false">iPhone</button>
+  </div>
+</div>
+<div class="tour">
+<div class="modes" role="group" aria-label="Screen mode">
+<button data-mode="laptop" aria-pressed="true" aria-label="Laptop"><svg viewBox="0 0 24 24" aria-hidden="true">
+<g transform="rotate(-6 12 12)">
+<path d="M4 13V5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5V13l2 5.5A1.9 1.9 0 0 1 20.2 21H3.8A1.9 1.9 0 0 1 2 18.5ZM4 13h16"/>
+<path d="M6.5 16H12m-6.2 2.3H12" stroke-width="1.3"/>
+<path d="M14.4 15.4H18l1 3.5h-4.6z" stroke="none" fill="currentColor"/>
+</g></svg><span>Laptop</span></button>
+<button data-mode="open" aria-label="Unfolded portrait"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M5 12h14" opacity=".55"/></svg><span>Open</span></button>
+<button data-mode="book" aria-label="Unfolded landscape"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M12 5v14" opacity=".55"/></svg><span>Book</span></button>
+<button data-mode="portrait" aria-label="Phone portrait"><svg viewBox="0 0 24 24"><rect x="6.5" y="2" width="11" height="20" rx="3"/><path d="M11 19h2"/></svg><span>Portrait</span></button>
+<button data-mode="landscape" aria-label="Phone landscape"><svg viewBox="0 0 24 24"><rect x="2" y="6.5" width="20" height="11" rx="3"/><path d="M5 11v2"/></svg><span>Landscape</span></button>
+</div>
+<button class="play" aria-label="Pause animation"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" pathLength="1"/><path class="pause" d="M13.5 12v8m5-8v8"/><path class="resume" d="M13 11l8 5-8 5z"/></svg></button>
+</div>
+</div>
+</section>
+<section id="controls" class="wrap block">
+<div class="eyebrow">01 &nbsp; / &nbsp; Everyday controls</div>
+<h2>A desktop that <em>fits.</em></h2>
+<div class="showcase">
+<article>
+<div class="sample dock-sample" aria-hidden="true"><div class="dock-pop">New window <span>⌘ N</span><hr>Show all windows<hr>Quit <span>⌘ Q</span></div><div class="dock-strip"><b>✎</b><b>↗</b><b>&gt;_</b><b>♫</b><b>⚙</b></div></div>
+<h3>Your actual Mac Dock</h3><p>Swipe through apps in the same order as on your Mac. Hold an icon to see windows and commands on the phone. Keep the Dock visible, show it only in laptop mode or hide it.</p>
+</article>
+<article>
+<div class="sample size-sample" aria-hidden="true"><div class="frame"><div>1440 × 900</div></div><span>Saved for this iPhone</span></div>
+<h3>A screen of your own</h3><p>Match the phone’s shape or pick a desktop size. The Mac restores it after a restart. Pinch to zoom and return to the same spot later. Limit video resolution separately on slower links.</p>
+</article>
+<article>
+<div class="sample key-sample" aria-hidden="true"><div><kbd>⌘</kbd><kbd>⇧</kbd><kbd>P</kbd></div><span>Command palette</span></div>
+<h3>Shortcuts for each app</h3><p>Pin menu commands to the Workspace toolbar. Save keyboard, pointer and zoom preferences per app, or move a floating keyboard and trackpad wherever you need them.</p>
+</article>
+</div>
+<div class="gestures"><h3>Try on the trackpad</h3><dl><div><dt>Two-finger tap</dt><dd>Right-click</dd></div><div><dt>Two-finger swipe</dt><dd>Scroll</dd></div><div><dt>Three fingers up</dt><dd>Mission Control</dd></div><div><dt>Three fingers across</dt><dd>Switch Spaces</dd></div></dl></div>
+</section>
+<section class="voice" id="actions"><div class="wrap block">
+<div class="eyebrow">02 &nbsp; / &nbsp; Voice &amp; Actions</div>
+<h2>Say it. <em>Or type it.</em></h2>
+<div class="voice-grid">
+<div class="island-demo" aria-label="Example of a Siri typing request">
+<div class="island"><span>●</span> Laptop Mode <b>Done</b></div>
+<blockquote>“Siri, tell Laptop Mode to type hello there”</blockquote>
+<div class="typed">hello there<span></span><b>↵</b></div>
+<small>Example · Siri AI Developer Preview</small>
+</div>
+<div class="voice-notes">
+<h3>Type into the focused Mac app</h3>
+<p>Put the cursor in a field first. Siri can type in the background and <strong>press Return</strong>, which can send a message or run a command. On older systems, say “Siri, type with Laptop Mode” and wait for the prompt.</p>
+<h3>See the reply on your phone</h3>
+<p>Follow progress in the Dynamic Island on supported devices. On macOS 14 and later, optional text recognition checks the active window each second for a stable reply. It can pick up unrelated text. Turn it off in Session for sensitive windows.</p>
+<h3>Start a conversation or send a task</h3>
+<p>Set the waveform button to open a Mac app’s voice mode with your phone as the mic. Or open Actions to type, dictate, reuse a prompt and stop a running task. <a href="#extras">Set up voice and Actions</a>.</p>
+</div></div></div></section>
+<section class="wrap block library" id="features">
+<div class="eyebrow">03 &nbsp; / &nbsp; Feature guide</div>
+<h2>Make it <em>yours.</em></h2>
+<div class="topics">
+<details open><summary>Typing &amp; gestures</summary><p>Swipe across the compact keyboard, use the iOS keyboard or dictate. Adjust pointer size, speed, click feedback, drag lock, momentum and two-finger scrolling in Input. Swipe down with three fingers for App Windows. If three fingers pan a zoomed view, use four for Mac gestures.</p></details>
+<details><summary>Files, clipboard &amp; camera</summary><p>Open Session → Mac tools to launch apps, exchange clipboard text and transfer files. Send a photo or short movie to Mac Downloads with Camera to Mac. Transfers have a 4 MB limit. Optional clipboard history keeps the last eight transfers in memory.</p></details>
+<details><summary>Layouts &amp; screensavers</summary><p>On a folding phone, keep the desktop above the hinge and controls below. Choose keyboard and lower-screen colours, or adjust the black border from 0 to 48 pixels. Pick a screensaver such as Chrome Pipes, Green Screen, Vector Trails or Neon Drive.</p></details>
+<details><summary>Computers &amp; reconnecting</summary><p>Star favourite Macs, check response times and switch via Session → Change Mac. During reconnection a moving edge surrounds the last frame. Protected return skips that preview and can require Face ID or your passcode.</p></details>
+<details><summary>Widgets, Control Centre &amp; Watch</summary><p>Check the last reported battery level, wake the display of a running Mac or run a favourite instruction. Enable Watch control during an iPhone session to request a still frame, dictate an Action or control playback in Music or Spotify.</p></details>
+<details><summary>Access &amp; privacy</summary><p>Each phone has its own credential. The Mac menu lets you revoke one phone, stop a session, forward new banners or toggle the privacy curtain. Press Esc on the Mac to reveal it. Optional biometric Mac unlock requires a compatible system login field and cannot unlock FileVault at boot. <a href="privacy.html">Read about data use</a>.</p></details>
+</div></section>
+<section class="setup" id="setup"><div class="wrap"><div class="eyebrow">04 &nbsp; / &nbsp; Installation</div>
+<h2>From Mac <em>to pocket.</em></h2>
+<p class="requirements">The free Mac host runs on Apple silicon with macOS 14 or later. You’ll also need the Laptop Mode iPhone app, iOS 17 or later and <a href="https://tailscale.com/download">Tailscale</a> on both devices. The iPhone app is in preview and isn’t on the App Store yet.</p>
+<div class="steps"><div role="group" aria-label="Setup steps">
+<button data-step="0" aria-pressed="true">01 &nbsp; Download for Mac</button>
+<button data-step="1" aria-pressed="false">02 &nbsp; Grant permissions</button>
+<button data-step="2" aria-pressed="false">03 &nbsp; Connect Tailscale</button>
+<button data-step="3" aria-pressed="false">04 &nbsp; Install on iPhone</button>
+<button data-step="4" aria-pressed="false">05 &nbsp; Pair &amp; test</button>
+</div>
+<div class="instructions" tabindex="-1">
+<article><h3>Install Laptop Mode Host</h3><p>Quit any earlier Laptop Lab Host before opening the new host. Download the ZIP, double-click to expand it and drag <b>Laptop Mode Host</b> to Applications. Open it from there. Look for the laptop icon in your menu bar.</p>
+<a class="button mac-download" href="downloads/Laptop-Mode-Host-1.0.zip" download>Download for Mac <span>↓</span></a>
+<p>Version 1.0 · 15.6 MB · Apple silicon · macOS 14+<br>Signed by UBIO Limited and notarised by Apple.</p>
+<p><a href="downloads/SHA256SUMS.txt">SHA-256 checksums</a> · <a href="licences.html">Source and licences</a></p></article>
+<article><h3>Allow screen sharing and input</h3><p>Open System Settings → Privacy &amp; Security. In <b>Screen Recording</b> or <b>Screen &amp; System Audio Recording</b>, enable Laptop Mode Host. In <b>Accessibility</b>, enable it again for pointer and keyboard control. Add the app from Applications if it isn’t listed.</p>
+<p>Quit and reopen the host. The app creates its own private pairing files in your user Library. If you used Laptop Lab Host before, pair your phone again with this version.</p></article>
+<article><h3>Give both devices a private route</h3><p>Install <a href="https://tailscale.com/download">Tailscale</a> on both devices and sign in to the same private network. Open Terminal on your Mac to check the connection. Enable MagicDNS and HTTPS certificates, restrict access to trusted devices and allow WebRTC UDP traffic. Keep Funnel off. <a href="support.html#tailscale">Network checklist</a></p>
+<pre><code>/Applications/Tailscale.app/Contents/MacOS/Tailscale serve status</code></pre><button class="copy">Copy status check</button>
+<p>If HTTPS port 8443 already points to <code>127.0.0.1:17643</code>, skip the next command. If another service uses it, stop here and resolve the conflict. <b>Only run this on a free port.</b></p>
+<pre><code>/Applications/Tailscale.app/Contents/MacOS/Tailscale serve --bg --https=8443 http://127.0.0.1:17643</code></pre><button class="copy">Copy Serve command</button>
+<p>Run the status check again. Confirm the private HTTPS address on 8443 points to the host.</p></article>
+<article><h3>Open Laptop Mode on iPhone</h3><p>If you have the iPhone preview installed, open it and choose <b>Add computer</b>. You can also try the offline demo first. Tap Done to return.</p><p>The public iPhone release is being prepared. The Mac download contains only the desktop host. You need the separate iPhone app to connect.</p>
+</article>
+<article><h3>Connect your first computer</h3><p><b>On the Mac</b>, click the laptop menu bar icon and choose <b>Pair iPhone…</b>. A QR code, full Mac address and six digits appear. Keep the window open.</p>
+<p><b>On iPhone</b>, tap <b>Add computer → Scan QR code</b>. Or enter the displayed Mac address and six digits manually. Check the name and tap <b>Pair and connect</b>.</p>
+<p>The code works once and expires after two minutes or five failed attempts. Reopen Pair iPhone for a fresh code. Only pair a phone you trust with control of your Mac.</p>
+<p><b>Test it</b> by opening Notes, clicking a blank note and typing a few words. If video or input is missing, <a href="support.html">check the permissions</a>. To add another Mac, choose Session → Change Mac → Add computer.</p></article>
+</div></div></div></section>
+<section class="wrap block extras" id="extras"><div class="eyebrow">05 &nbsp; / &nbsp; Optional setup</div>
+<h2>Go <em>hands-free.</em></h2><div class="features">
+<article><h3>Voice apps</h3><p>Install <a href="https://existential.audio/blackhole/">BlackHole 2ch</a> separately for microphone streaming. Approve BlackHole 2ch and restart the Mac. Select it as the voice app’s microphone. On iPhone tap the waveform → Voice apps → One-tap voice, choose an app and tap Save &amp; talk. If the voice button can’t be found, save the app’s shortcut.</p></article>
+<article><h3>Siri &amp; Shortcuts</h3><p>Connect once to save your Mac. In Shortcuts, choose Type with Laptop Mode. Test it with a blank note in focus. To read a reply, turn on Session → Read replies after typing. The single-sentence example requires the Siri AI Developer Preview on supported iOS 27.3 devices.</p></article>
+<article><h3>Discovery &amp; Actions</h3><p>These optional features require a separate helper and are outside the Mac host download. If you already have the helper, enable Share Actions with OpenAI in Computer settings → Session for that Mac. Each Codex task can view up to 32 screenshots and operate the Mac for up to five minutes. Closing the panel leaves it running. Use Stop to end it.</p></article>
+</div></section></main>
+<footer class="wrap"><a class="brand" href="index.html"><img src="assets/icon.png" width="32" height="32" alt="">Laptop Mode</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="licences.html">Licences</a><a href="https://github.com/marcusgreenwood/laptop-mode">GitHub</a></footer>
+</body></html>

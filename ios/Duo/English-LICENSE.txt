@@ -6,3 +6,10 @@ Filtered to common alphabetic words, with numerical counts removed and
 additional computer terminology. This adapted list is distributed under
 Creative Commons Attribution-ShareAlike 4.0 International.
 https://creativecommons.org/licenses/by-sa/4.0/
+
+Lines 20,060–55,000 supplement the original list with English words
+from JBoard's Core/Resources/english-frequency.txt at revision
+39e0909624de31cbb456f2a9e099468529f67166 (SymSpell). Sorted by descending
+frequency with stable ties, kept ASCII alphabetic words of 5–17 letters,
+skipped existing entries and removed counts. See JBoard-Notices.txt for
+the source and attribution of this supplement.

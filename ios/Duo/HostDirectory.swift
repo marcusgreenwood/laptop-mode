@@ -23,11 +23,12 @@ struct DiscoveredHost: Identifiable {
     let id: String
     let ip: String?
     let name: String
+    var elapsed = 0
 
     init?(host: String, ip: String?, data: Data) {
         struct Device: Decodable { let name, service: String }
         guard let device = try? JSONDecoder().decode(Device.self, from: data),
-              device.service == "tailremote", Endpoint.parse(host)?.host == host else { return nil }
+              device.service == "laptop-host", Endpoint.parse(host)?.host == host else { return nil }
         id = host
         self.ip = ip
         let displayName = device.name.trimmingCharacters(in: .whitespacesAndNewlines)

@@ -47,3 +47,33 @@ struct LiveTranscript {
         return remaining
     }
 }
+
+// Siri may provide an instruction or a whole invocation. Match only at the
+// start so that a sentence containing "type" stays intact.
+enum LaptopInstruction: Equatable {
+    case type(String), task(String), invalid
+
+    var isTyping: Bool {
+        if case .type = self { return true }
+        return false
+    }
+
+    init(_ raw: String) {
+        let value = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !value.isEmpty, value.utf8.count <= 4096 else { self = .invalid; return }
+        let command = #"(?i)^(?:(?:(?:hey\s+)?siri[,.:]?\s+)?(?:tell\s+)?laptop\s+mode[,.:]?\s+(?:to\s+)?)?type(?=$|[\s,:.!?])"#
+        guard let match = value.range(of: command, options: .regularExpression) else {
+            self = .task(value)
+            return
+        }
+        var tail = value[match.upperBound...]
+        if let separator = tail.first, ",:.!?".contains(separator) { tail = tail.dropFirst() }
+        let body = tail.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !body.isEmpty, body.rangeOfCharacter(from: .controlCharacters) == nil,
+              !body.contains(where: { $0.isNewline || $0.utf16.count > 128 }) else {
+            self = .invalid
+            return
+        }
+        self = .type(body)
+    }
+}

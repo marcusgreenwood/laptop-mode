@@ -15,7 +15,5 @@
     <string>HOME_PLACEHOLDER</string>
     <key>KeepAlive</key>
     <true/>
-    <key>ProcessType</key>
-    <string>Background</string>
 </dict>
 </plist>

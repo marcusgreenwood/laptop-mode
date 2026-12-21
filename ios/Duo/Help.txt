@@ -1,0 +1,11 @@
+Try the demo from the connection screen to practise without a Mac.
+
+1. Install and open the native Laptop Mode host. Grant Screen Recording and Accessibility in System Settings → Privacy & Security. Restart the host if prompted.
+
+2. Connect both devices to the same private Tailscale network with MagicDNS and HTTPS enabled. Choose Pair iPhone from the Mac host menu. Tap Add computer on this iPhone, scan the QR code or enter the full Mac name and six-digit code, then tap Pair and connect.
+
+3. Select the paired Mac or enter its full machine.tailnet.ts.net name. The native host uses HTTPS port 8443. Each additional computer needs its own pairing.
+
+If you cannot connect, check that the Mac is awake, the host is running and Tailscale is connected. Never expose the host with Tailscale Funnel.
+
+For support, email mg@ub.io. Do not send pairing codes, passwords or private screenshots.

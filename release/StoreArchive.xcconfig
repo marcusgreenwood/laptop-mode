@@ -1,0 +1,4 @@
+// The companion has no development Watch registered. Xcode signs the
+// embedded Watch app with its App Store profile during distribution export.
+CODE_SIGNING_ALLOWED[sdk=watchos*] = NO
+LAPTOP_STORE_ARCHIVE = YES

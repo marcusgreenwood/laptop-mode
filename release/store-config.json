@@ -1,0 +1,11 @@
+{
+  "seller": "UBIO Limited",
+  "teamID": "44NUWUDGMC",
+  "bundleID": "dev.ubio.LaptopMode",
+  "sku": "UBIO-LAPTOPMODE-IOS-001",
+  "primaryLocale": "en-GB",
+  "platform": "iOS",
+  "release": "manual after review",
+  "reviewContactName": "Marcus Greenwood",
+  "reviewContactEmail": "mg@ub.io"
+}

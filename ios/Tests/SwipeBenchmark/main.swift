@@ -12,6 +12,25 @@ for (i, row) in ["qwertyuiop", "asdfghjkl", "zxcvbnm"].enumerated() {
 let frames = keys.reduce(into: [String: CGRect]()) {
   $0[String($1.key)] = CGRect(x: $1.value.x - 0.45, y: $1.value.y - 0.45, width: 0.9, height: 0.9)
 }
+let compact = frames.mapValues {
+    CGRect(x: $0.midX * 29 - 12, y: $0.midY * 52 - 23, width: 24, height: 46)
+}
+// Replay normalized QWERTY traces from sample.py. One rank per line, zero for a miss.
+if CommandLine.arguments.dropFirst().first == "--replay" {
+    while let line = readLine() {
+        let fields = line.split(separator: " ")
+        precondition(fields.count >= 8 && (fields.count - 2) % 3 == 0)
+        let points = stride(from: 2, to: fields.count, by: 3).map { index -> CGPoint in
+            let x = Double(fields[index])!
+            let y = Double(fields[index + 1])!
+            return CGPoint(x: x * 290, y: (y * 3 - 0.5) * 52)
+        }
+        let sentence = fields[1] == "-" ? [] : fields[1].split(separator: ",").map(String.init)
+        let choices = matcher.matches(points, keys: compact, previous: sentence.last ?? "", sentence: sentence)
+        print(choices.firstIndex(of: String(fields[0])).map { $0 + 1 } ?? 0)
+    }
+    exit(0)
+}
 print("init", Date().timeIntervalSince(start))
 // Use the correct previous word to isolate ranking from earlier mistakes.
 let phrases = try! String(contentsOfFile: "ios/Tests/SwipeBenchmark/phrases.txt", encoding: .utf8)
@@ -64,3 +83,37 @@ for mode in [0, 1, 2] {
     "Noise level \(mode), first \(hit)/\(count), top three \(top)/\(count), ms per swipe",
     Date().timeIntervalSince(began) * 1000 / Double(count), misses.joined(separator: " "))
 }
+
+// Separate stress test: uneven timing, sparse samples, clipped turns and
+// release drift. No previous word is supplied. Match the narrow key layout.
+let vocabulary = text.split(whereSeparator: \.isNewline).prefix(6000)
+    .filter { $0.count >= 3 && $0.allSatisfy { keys[$0] != nil } }
+var first = 0, inThree = 0
+let trials = 1800
+for n in 0..<trials {
+    let word = vocabulary[(n * 401) % vocabulary.count]
+    let line = word.map { keys[$0]! }
+    let seed = Double(n) * 1.17
+    var trace: [CGPoint] = []
+    for (i,p) in line.enumerated() {
+        let a = line[max(0,i-1)], b = line[min(line.count-1,i+1)]
+        let t = seed + Double(i)*2.21
+        let bend = i == 0 || i == line.count-1 ? 0 : 0.13 + 0.08 * sin(t)
+        let x = p.x + min(0.72,max(-0.72,bend*(a.x+b.x-2*p.x))) + 0.38*sin(t*1.71) + 0.32*cos(seed)
+        let y = p.y + bend*(a.y+b.y-2*p.y) + 0.26*cos(t*1.32) + 0.17*sin(seed)
+        let target = CGPoint(x:x*29,y:y*52)
+        if let start = trace.last {
+            let count = 1 + (i+n)%4
+            for j in 1..<count {
+                let f = CGFloat(j)/CGFloat(count)
+                trace.append(CGPoint(x:start.x + f*(target.x-start.x),y:start.y + f*(target.y-start.y)))
+            }
+        }
+        trace.append(target)
+    }
+    trace.append(CGPoint(x:trace.last!.x + 13*sin(seed), y:trace.last!.y + 16*cos(seed)))
+    let result = matcher.matches(trace,keys:compact)
+    if result.first == String(word) { first += 1 }
+    if result.contains(String(word)) { inThree += 1 }
+}
+print("Compact fast swipes: first \(first)/\(trials), top three \(inThree)/\(trials)")

@@ -3,9 +3,11 @@ import SwiftUI
 // An offscreen text client gives iOS ownership of the keyboard and input
 // methods. Keep a bounded context for corrections, never the Mac's document.
 struct SystemKeyboard: UIViewRepresentable {
+    static let shortcutHeight: CGFloat = 50
     let remote: Remote
     let active: Bool
     let context: Int
+    let accessory: AnyView?
     let topChanged: (CGFloat?) -> Void
 
     final class Field: UITextField, UITextFieldDelegate {
@@ -14,6 +16,34 @@ struct SystemKeyboard: UIViewRepresentable {
         var context = 0
         var topChanged: ((CGFloat?) -> Void)?
         private var previous = ""
+        private var shortcuts: UIHostingController<AnyView>?
+
+        // Let UIKit position and animate the shortcuts with the keyboard.
+        // The keyboard frame notification includes the accessory's height.
+        func installShortcuts(_ content: AnyView?) {
+            if let content, let shortcuts {
+                shortcuts.rootView = content
+                return
+            }
+            guard content != nil || shortcuts != nil else { return }
+            if let content {
+                let bar = UIInputView(frame: CGRect(x: 0, y: 0, width: 390, height: SystemKeyboard.shortcutHeight),
+                                      inputViewStyle: .keyboard)
+                bar.autoresizingMask = [.flexibleWidth]
+                let host = UIHostingController(rootView: content)
+                host.safeAreaRegions = []
+                host.view.backgroundColor = .clear
+                host.view.frame = bar.bounds
+                host.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+                bar.addSubview(host.view)
+                shortcuts = host
+                inputAccessoryView = bar
+            } else {
+                inputAccessoryView = nil
+                shortcuts = nil
+            }
+            if isFirstResponder { reloadInputViews() }
+        }
 
         override init(frame: CGRect) {
             super.init(frame: frame)
@@ -33,7 +63,11 @@ struct SystemKeyboard: UIViewRepresentable {
             guard let window, let rect = notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect else { return }
             let local = window.convert(rect, from: window.screen.coordinateSpace)
             let docked = local.maxY >= window.bounds.maxY - 1 && local.minY < window.bounds.maxY
-            topChanged?(docked ? local.minY : nil)
+            if docked && isFirstResponder {
+                let height = window.bounds.maxY - local.minY - (inputAccessoryView?.bounds.height ?? 0)
+                ActionsKeyboard.remember(height, in: window.bounds.size)
+            }
+            topChanged?(docked && isFirstResponder ? local.minY : nil)
         }
 
         override func didMoveToWindow() {
@@ -104,6 +138,7 @@ struct SystemKeyboard: UIViewRepresentable {
             field.context = self.context
             field.reset()
         }
+        field.installShortcuts(accessory)
         field.wantsKeyboard = active
         field.updateFocus()
     }
@@ -112,5 +147,6 @@ struct SystemKeyboard: UIViewRepresentable {
         field.topChanged = nil
         field.wantsKeyboard = false
         field.updateFocus()
+        field.installShortcuts(nil)
     }
 }

@@ -1,0 +1,81 @@
+#!/bin/bash
+# Build as the login user. Only the optional system audio driver needs admin access.
+set -euo pipefail
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+home=${LAPTOP_HOME:-"$HOME"}
+driver="/Library/Audio/Plug-Ins/HAL/BlackHole2ch.driver"
+voice_app="$root/laptop-host/.build/Laptop Lab Host.app"
+stage=
+if [[ ${BASH_SOURCE[0]} == "$0" ]]; then
+    trap 'if [[ -n "$stage" && -d "$stage" ]]; then rm -rf -- "$stage"; fi' EXIT
+fi
+if [[ -t 1 && -z ${NO_COLOR:-} ]]; then
+    cyan=$'\033[1;36m'; reset=$'\033[0m'
+else
+    cyan=; reset=
+fi
+say() { printf '%s◆%s  %s\n' "$cyan" "$reset" "$*"; }
+fail() { printf 'Laptop Mode: %s\n' "$*" >&2; exit 1; }
+has_driver() {
+    local executable
+    executable=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$driver/Contents/Info.plist" 2>/dev/null) || return 1
+    [[ -n "$executable" && "$executable" != */* && -f "$driver/Contents/MacOS/$executable" && -x "$driver/Contents/MacOS/$executable" ]]
+}
+install_driver() {
+    if has_driver; then
+        say "BlackHole 2ch already installed."
+        return
+    fi
+    say "Installing BlackHole 2ch system audio driver. macOS may request an administrator password."
+    if command -v brew >/dev/null; then
+        brew install --cask blackhole-2ch || fail "BlackHole installation failed. Retry with ./macos/laptop-mode install-voice."
+    else
+        # Match the pinned package and SHA-256 in Homebrew's blackhole-2ch cask.
+        local pkg="$stage/BlackHole2ch-0.7.1.pkg"
+        local digest=57b540f27a3e29c37e310e01bee0fdfab76733087e47f997ef9dccf851400dcf
+        curl --fail --location --proto '=https' --proto-redir '=https' \
+            "https://existential.audio/downloads/${pkg##*/}" -o "$pkg" || fail "Could not download BlackHole 2ch."
+        [[ $(/usr/bin/shasum -a 256 < "$pkg") == "$digest  -" ]] || fail "BlackHole package checksum mismatch."
+        /usr/bin/sudo /usr/sbin/installer -pkg "$pkg" -target / || fail "BlackHole installation failed."
+    fi
+    has_driver || fail "BlackHole 2ch driver was not found after installation. Check $driver."
+    say "BlackHole 2ch installed. Restart your Mac before using voice control."
+}
+check_host() {
+    [[ ! -L "$voice_app" ]] || fail "Unexpected symlink at $voice_app."
+    if [[ -e "$voice_app" ]]; then
+        [[ $(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$voice_app/Contents/Info.plist") == dev.ubio.laptop.labhost ]] || fail "Unrelated app at $voice_app."
+    fi
+    if pgrep -x LaptopLabHost >/dev/null; then fail "Quit Laptop Lab Host before updating."; fi
+}
+case ${1:-help} in
+    doctor)
+        for tool in swiftc xcodebuild python3 codesign; do command -v "$tool" || fail "Missing $tool"; done
+        xcodebuild -version
+        [[ -x /Applications/Tailscale.app/Contents/MacOS/Tailscale ]] || fail "Install Tailscale."
+        if has_driver; then say "BlackHole installed"; else say "Optional voice driver unavailable"; fi
+        ;;
+    build|install|install-voice)
+        [[ $EUID -ne 0 ]] || fail "Run as your normal login user."
+        [[ $# == 1 || ( $# == 2 && $1 == install && $2 == --without-voice ) ]] || fail "Unexpected arguments."
+        if [[ $1 != install-voice || ! -d "$voice_app" ]]; then
+            check_host
+            HOST_APP_NAME="Laptop Lab Host" bash "$root/laptop-host/build-host.sh"
+        fi
+        if [[ $1 != build && ${2:-} != --without-voice ]]; then
+            stage=$(mktemp -d "${TMPDIR:-/tmp}/laptop-voice.XXXXXXXX")
+            install_driver
+        fi
+        say "Native host installed in place. Follow laptop-host/README.md to connect."
+        printf 'open "%s"\n' "$voice_app"
+        ;;
+    uninstall)
+        check_host
+        [[ -d "$voice_app" ]] || fail "Host is not installed."
+        archive=$(mktemp -d "$home/.Trash/LaptopHost.XXXXXXXX")
+        mv "$voice_app" "$archive/"
+        say "Moved the app to Trash. Pairings, Tailscale routes and audio driver are unchanged."
+        ;;
+    *) echo "Usage: $0 doctor | build | install [--without-voice] | install-voice | uninstall"
+       [[ ${1:-help} == help ]] ;;
+esac

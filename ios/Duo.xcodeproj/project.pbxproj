@@ -6,46 +6,187 @@
 	objectVersion = 71;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		A90000000000000000000022 /* Watch assets */ = {isa = PBXBuildFile; fileRef = A90000000000000000000021 /* Watch assets */; };
+		A90000000000000000000003 /* Watch/Wrist.swift in Sources */ = {isa = PBXBuildFile; fileRef = A90000000000000000000002 /* Watch/Wrist.swift */; };
+		A90000000000000000000009 /* LaptopWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = A90000000000000000000001 /* LaptopWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		C10000000000000000000004 /* ../laptop-host/Core/Peer.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10000000000000000000001 /* ../laptop-host/Core/Peer.swift */; };
+		C10000000000000000000005 /* ../laptop-host/Core/Signal.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10000000000000000000002 /* ../laptop-host/Core/Signal.swift */; };
+		C10000000000000000000006 /* ../laptop-host/.build/WebRTC.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = C10000000000000000000003 /* ../laptop-host/.build/WebRTC.xcframework */; };
+		C10000000000000000000007 /* ../laptop-host/.build/WebRTC.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = C10000000000000000000003 /* ../laptop-host/.build/WebRTC.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		D30000000000000000000004 /* LaptopIsland.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = D30000000000000000000001 /* LaptopIsland.appex */; };
+		D30000000000000000000005 /* Island/LaptopIsland.swift in Sources */ = {isa = PBXBuildFile; fileRef = D30000000000000000000002 /* Island/LaptopIsland.swift */; };
+		D30000000000000000000006 /* Duo/ActionStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = D30000000000000000000003 /* Duo/ActionStatus.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		2CE0796F30D7F5C600289AEE /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA0000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D30000000000000000000009;
+			remoteInfo = LaptopIsland;
+		};
+		A90000000000000000000012 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA0000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A90000000000000000000005;
+			remoteInfo = LaptopWatch;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		A90000000000000000000010 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				A90000000000000000000009 /* LaptopWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C10000000000000000000009 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				C10000000000000000000007 /* ../laptop-host/.build/WebRTC.xcframework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D30000000000000000000007 /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				D30000000000000000000004 /* LaptopIsland.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		A90000000000000000000021 /* Watch assets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Watch/Assets.xcassets; sourceTree = "<group>"; };
+		A90000000000000000000001 /* LaptopWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = LaptopWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A90000000000000000000002 /* Watch/Wrist.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Watch/Wrist.swift; sourceTree = "<group>"; };
+		AA0000000000000000000005 /* Laptop Mode.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = "Laptop Mode.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		AA0000000000000000000099 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
-		AA0000000000000000000005 /* Duo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = Duo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C10000000000000000000001 /* ../laptop-host/Core/Peer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "../laptop-host/Core/Peer.swift"; sourceTree = "<group>"; };
+		C10000000000000000000002 /* ../laptop-host/Core/Signal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "../laptop-host/Core/Signal.swift"; sourceTree = "<group>"; };
+		C10000000000000000000003 /* ../laptop-host/.build/WebRTC.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; path = "../laptop-host/.build/WebRTC.xcframework"; sourceTree = "<group>"; };
+		D30000000000000000000001 /* LaptopIsland.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; path = LaptopIsland.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		D30000000000000000000002 /* Island/LaptopIsland.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Island/LaptopIsland.swift; sourceTree = "<group>"; };
+		D30000000000000000000003 /* Duo/ActionStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Duo/ActionStatus.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		AA0000000000000000000004 /* Duo */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Duo; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
+/* Begin PBXFrameworksBuildPhase section */
+		C10000000000000000000008 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C10000000000000000000006 /* ../laptop-host/.build/WebRTC.xcframework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
 /* Begin PBXGroup section */
+		2CE0790630D7F5C600289AEE /* Recovered References */ = {
+			isa = PBXGroup;
+			children = (
+				D30000000000000000000003 /* Duo/ActionStatus.swift */,
+			);
+			name = "Recovered References";
+			sourceTree = "<group>";
+		};
 		AA0000000000000000000002 = {
 			isa = PBXGroup;
 			children = (
+				A90000000000000000000001 /* LaptopWatch.app */,
+				A90000000000000000000002 /* Watch/Wrist.swift */,
+				A90000000000000000000021 /* Watch assets */,
+				D30000000000000000000001 /* LaptopIsland.appex */,
+				D30000000000000000000002 /* Island/LaptopIsland.swift */,
+				C10000000000000000000001 /* ../laptop-host/Core/Peer.swift */,
+				C10000000000000000000002 /* ../laptop-host/Core/Signal.swift */,
+				C10000000000000000000003 /* ../laptop-host/.build/WebRTC.xcframework */,
 				AA0000000000000000000099 /* Signing.xcconfig */,
 				AA0000000000000000000004 /* Duo */,
-				AA0000000000000000000005 /* Duo.app */,
+				AA0000000000000000000005 /* Laptop Mode.app */,
+				2CE0790630D7F5C600289AEE /* Recovered References */,
 			);
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		AA0000000000000000000003 /* Duo */ = {
+		A90000000000000000000005 /* LaptopWatch */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = AA0000000000000000000012 /* Build configuration list for PBXNativeTarget "Duo" */;
+			buildConfigurationList = A90000000000000000000006 /* Build configuration list for PBXNativeTarget "LaptopWatch" */;
 			buildPhases = (
-				AA0000000000000000000006 /* Sources */,
-				AA0000000000000000000007 /* Resources */,
+				A90000000000000000000004 /* Sources */,
+				A90000000000000000000023 /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
+			name = LaptopWatch;
+			productName = LaptopWatch;
+			productReference = A90000000000000000000001 /* LaptopWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		AA0000000000000000000003 /* Duo */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA0000000000000000000012 /* Build configuration list for PBXNativeTarget "Duo" */;
+			buildPhases = (
+				C10000000000000000000008 /* Frameworks */,
+				C10000000000000000000009 /* Embed Frameworks */,
+				AA0000000000000000000006 /* Sources */,
+				AA0000000000000000000007 /* Resources */,
+				D30000000000000000000007 /* Embed App Extensions */,
+				A90000000000000000000010 /* Embed Watch Content */,
+				A90000000000000000000024 /* Sign Watch for store archive */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D30000000000000000000013 /* PBXTargetDependency */,
+				A90000000000000000000011 /* PBXTargetDependency */,
+			);
 			fileSystemSynchronizedGroups = (
 				AA0000000000000000000004 /* Duo */,
 			);
 			name = Duo;
-			productName = Duo;
-			productReference = AA0000000000000000000005 /* Duo.app */;
+			productName = "Laptop Mode";
+			productReference = AA0000000000000000000005 /* Laptop Mode.app */;
 			productType = "com.apple.product-type.application";
+		};
+		D30000000000000000000009 /* LaptopIsland */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D30000000000000000000010 /* Build configuration list for PBXNativeTarget "LaptopIsland" */;
+			buildPhases = (
+				D30000000000000000000008 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LaptopIsland;
+			productName = LaptopIsland;
+			productReference = D30000000000000000000001 /* LaptopIsland.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -66,12 +207,20 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
+				A90000000000000000000005 /* LaptopWatch */,
+				D30000000000000000000009 /* LaptopIsland */,
 				AA0000000000000000000003 /* Duo */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		A90000000000000000000023 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (A90000000000000000000022 /* Watch assets */,);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		AA0000000000000000000007 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -81,17 +230,110 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
+/* Begin PBXShellScriptBuildPhase section */
+		A90000000000000000000024 /* Sign Watch for store archive */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			alwaysOutOfDate = 1;
+			files = ();
+			name = "Sign Watch for store archive";
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "if [ \"$LAPTOP_STORE_ARCHIVE\" = YES ] && [ \"$PLATFORM_NAME\" = iphoneos ]; then\n  set -eu\n  watch=\"$TARGET_BUILD_DIR/$CONTENTS_FOLDER_PATH/Watch/LaptopWatch.app\"\n  /usr/bin/codesign --force --sign \"${EXPANDED_CODE_SIGN_IDENTITY:?}\" \"$watch\"\nfi\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
+		A90000000000000000000004 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A90000000000000000000003 /* Watch/Wrist.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		AA0000000000000000000006 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C10000000000000000000004 /* ../laptop-host/Core/Peer.swift in Sources */,
+				C10000000000000000000005 /* ../laptop-host/Core/Signal.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D30000000000000000000008 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D30000000000000000000005 /* Island/LaptopIsland.swift in Sources */,
+				D30000000000000000000006 /* Duo/ActionStatus.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		A90000000000000000000011 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A90000000000000000000005 /* LaptopWatch */;
+			targetProxy = A90000000000000000000012 /* PBXContainerItemProxy */;
+		};
+		D30000000000000000000013 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D30000000000000000000009 /* LaptopIsland */;
+			targetProxy = 2CE0796F30D7F5C600289AEE /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		A90000000000000000000007 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = AA0000000000000000000099 /* Signing.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Laptop Mode";
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = "$(LAPTOP_BUNDLE_ID)";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(LAPTOP_BUNDLE_ID).watchkitapp";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				PRODUCT_NAME = LaptopWatch;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		A90000000000000000000008 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = AA0000000000000000000099 /* Signing.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Laptop Mode";
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = "$(LAPTOP_BUNDLE_ID)";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(LAPTOP_BUNDLE_ID).watchkitapp";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				PRODUCT_NAME = LaptopWatch;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
 		AA0000000000000000000021 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -114,19 +356,26 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Battery.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = Laptop;
-				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Connect to your TailRemote desktop over Tailscale.";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Use the microphone when you tap Dictate on the laptop keyboard.";
-				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Transcribe speech on this iPhone and type the result on your connected Mac.";
+				INFOPLIST_FILE = Launch.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Laptop Mode";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Unlock access to your remote computers.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Laptop Mode connects to your computer over Tailscale.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Dictate text, speak a task or stream your voice to a paired Mac when you start the microphone.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Transcribe speech on this iPhone to type on your Mac or send a spoken instruction to Actions.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = local.tailremote.Duo;
-				PRODUCT_NAME = Duo;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(LAPTOP_BUNDLE_ID)";
+				PRODUCT_MODULE_NAME = Duo;
+				PRODUCT_NAME = "Laptop Mode";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
 			};
@@ -138,19 +387,78 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Battery.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = Laptop;
-				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Connect to your TailRemote desktop over Tailscale.";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Use the microphone when you tap Dictate on the laptop keyboard.";
-				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Transcribe speech on this iPhone and type the result on your connected Mac.";
+				INFOPLIST_FILE = Launch.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Laptop Mode";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Unlock access to your remote computers.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Laptop Mode connects to your computer over Tailscale.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Dictate text, speak a task or stream your voice to a paired Mac when you start the microphone.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Transcribe speech on this iPhone to type on your Mac or send a spoken instruction to Actions.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = local.tailremote.Duo;
-				PRODUCT_NAME = Duo;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(LAPTOP_BUNDLE_ID)";
+				PRODUCT_MODULE_NAME = Duo;
+				PRODUCT_NAME = "Laptop Mode";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		D30000000000000000000011 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = AA0000000000000000000099 /* Signing.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Battery.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = IslandInfo.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(LAPTOP_BUNDLE_ID).LaptopIsland";
+				PRODUCT_NAME = LaptopIsland;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "ISLAND $(inherited)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		D30000000000000000000012 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = AA0000000000000000000099 /* Signing.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Battery.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = IslandInfo.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(LAPTOP_BUNDLE_ID).LaptopIsland";
+				PRODUCT_NAME = LaptopIsland;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "ISLAND $(inherited)";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
 			};
@@ -159,6 +467,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		A90000000000000000000006 /* Build configuration list for PBXNativeTarget "LaptopWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A90000000000000000000007 /* Debug */,
+				A90000000000000000000008 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		AA0000000000000000000011 /* Build configuration list for PBXProject "Duo" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -173,6 +490,15 @@
 			buildConfigurations = (
 				AA0000000000000000000023 /* Debug */,
 				AA0000000000000000000024 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D30000000000000000000010 /* Build configuration list for PBXNativeTarget "LaptopIsland" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D30000000000000000000011 /* Debug */,
+				D30000000000000000000012 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

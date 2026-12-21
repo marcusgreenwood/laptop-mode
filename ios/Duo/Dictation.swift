@@ -20,8 +20,11 @@ final class Dictation: ObservableObject {
     private var previousAudio: (AVAudioSession.Category, AVAudioSession.Mode, AVAudioSession.CategoryOptions)?
     private var interruption: NSObjectProtocol?
 
-    func start() {
+    private var live = true
+
+    func start(live: Bool = true) {
         guard !active else { return }
+        self.live = live
         issue = nil
         transcript = LiveTranscript()
         phase = .requesting
@@ -32,13 +35,13 @@ final class Dictation: ObservableObject {
             }
             guard id == sessionID else { return }
             guard permission == .authorized else {
-                finish("Allow Speech Recognition for Laptop in Settings.")
+                finish("Allow Speech Recognition for Laptop Mode in Settings.")
                 return
             }
             let allowed = await AVAudioApplication.requestRecordPermission()
             guard id == sessionID else { return }
             guard allowed else {
-                finish("Allow microphone access for Laptop in Settings.")
+                finish("Allow microphone access for Laptop Mode in Settings.")
                 return
             }
             guard let recognizer = SFSpeechRecognizer(locale: .current),
@@ -75,7 +78,7 @@ final class Dictation: ObservableObject {
                         guard let self, id == self.sessionID else { return }
                         if let words, !words.isEmpty { self.text = words }
                         if done {
-                            if error != nil && self.phase == .listening {
+                            if error != nil && (self.phase == .listening || !self.live) {
                                 self.finish("Recognition stopped. Try again.")
                             } else {
                                 self.complete()
@@ -101,6 +104,7 @@ final class Dictation: ObservableObject {
 
     private func beginStreaming() {
         phase = .listening
+        guard live else { return }
         streaming = Task { [weak self] in
             while !Task.isCancelled {
                 do { try await Task.sleep(for: .milliseconds(350)) } catch { return }
@@ -116,7 +120,8 @@ final class Dictation: ObservableObject {
     }
 
     private func complete() {
-        let chunk = transcript.flush(text)
+        DictationArchive.add(text)
+        let chunk = live ? transcript.flush(text) : text
         if !chunk.isEmpty { output.send(chunk) }
         finish(text.isEmpty ? "No speech recognized. Try again." : nil)
     }
@@ -144,7 +149,9 @@ final class Dictation: ObservableObject {
         let id = sessionID
         Task { [self] in
             try? await Task.sleep(for: .seconds(2))
-            if sessionID == id { complete() }
+            guard sessionID == id else { return }
+            if live { complete() }
+            else { finish("Couldn’t finalize the voice command. Try again.") }
         }
     }
 
