@@ -120,22 +120,17 @@ for (const mode of ['open', 'book', 'portrait']) {
 }
 original.append(systemKeyboard('landscape'));
 const device = stage.querySelector('.device');
-const pointers = stage.querySelectorAll('.cursor');
+const laptopStart = [.21, .28];
 const shortcuts = stage.querySelectorAll('.shortcut');
 function movePointer(x, y) {
-  for (const pointer of pointers) {
-    pointer.style.left = Math.max(1, Math.min(99, x * 100)) + '%';
-    pointer.style.top = Math.max(1, Math.min(99, y * 100)) + '%';
-  }
+  // The desktop and trackpad resolve the same percentages in their own planes.
+  stage.style.setProperty('--pointer-x', Math.max(1, Math.min(99, x * 100)) + '%');
+  stage.style.setProperty('--pointer-y', Math.max(1, Math.min(99, y * 100)) + '%');
 }
 const pad = stage.querySelector('#pad');
 const contact = pad.querySelector('.contact');
-// Draw both ends of a trackpad gesture in the same frame. Leave room
-// around the animated fingertips, but follow direct input edge to edge.
 function touchPad(x, y, opacity, pair = false) {
   movePointer(x, y);
-  contact.style.left = (hovering ? x : .16 + .82 * x) * 100 + '%';
-  contact.style.top = (hovering ? y : .13 + .78 * y) * 100 + '%';
   contact.style.opacity = opacity;
   contact.classList.toggle('pair', pair);
 }
@@ -225,7 +220,7 @@ function beginSwipe(word, start, span) {
   const layers = fields.map(field => {
     const layer = document.createElement('div');
     layer.className = 'swipe';
-    layer.innerHTML = '<canvas></canvas><span class="contact"><span class="finger"></span></span>';
+    layer.innerHTML = '<canvas></canvas><span class="contact"></span>';
     const canvas = layer.firstChild;
     canvas.width = 1000;
     canvas.height = height;
@@ -362,7 +357,7 @@ function prepareDemo() {
     let poster;
     at(590, () => {
       poster = targetPoint('.poster', .71, .7);
-      glide(590, 1050, [.62, .42], poster, 1980);
+      glide(590, 1050, laptopStart, poster, 1980);
     });
     at(2320, () => glide(2320, 660, poster, targetPoint(selection), 3650, true));
   } else {
@@ -483,7 +478,8 @@ function showMode(index) {
     button.setAttribute('aria-pressed', String(i === index));
   });
   scene.dataset.keys = scene.dataset.view === 'laptop' ? 'on' : 'off';
-  movePointer(.62, .42);
+  if (scene.dataset.view === 'laptop') movePointer(...laptopStart);
+  else movePointer(.62, .42);
   prepareDemo();
   updatePlayback();
 }

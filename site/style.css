@@ -197,17 +197,17 @@ main{overflow-x:clip}
 .scene[data-keys=on] .open .editor{--rise:-37cqw}
 .scene[data-keys=on] .book .editor{--rise:-17cqw;--size:1.28}
 .scene[data-keys=on] .portrait .editor{--rise:-18cqw;--size:.79;left:14.5%}
-.cursor{position:absolute;left:62%;top:55%;width:5cqw;filter:drop-shadow(.2cqw .3cqw .4cqw #1b123675);pointer-events:none}
-.scene[data-view=laptop] .stage .lid .screen .desktop .cursor{transition-property:opacity,scale}
+.cursor,#pad .contact{left:var(--pointer-x,62%);top:var(--pointer-y,42%)}
+.cursor{position:absolute;width:5.6cqw;pointer-events:none}
+.cursor svg{display:block;width:100%;filter:drop-shadow(.2cqw .3cqw .4cqw #1b123675);pointer-events:none}
 .scene[data-view=laptop] .source{position:relative;overflow:hidden;justify-content:flex-start;margin-block:1.1cqw;line-height:3.5cqw;min-height:0}
 .source .extra{display:none}
 .scene[data-view=laptop] .source .extra{display:block}
 .scene[data-view=laptop] .source>div{flex:none;height:3.5cqw;transform:translateY(var(--scroll,0))}
-.scene[data-view=laptop] .stage.tracking .lid .screen .desktop .cursor{transition:none}
 .scene[data-view=landscape] .cursor,.desktop.portrait .cursor{width:3.25cqw}
 .scene[data-keys=on][data-view=landscape] .bar{visibility:hidden}
 
-/* The keyboard and trackpad share a fingertip in their own display planes. */
+/* The keyboard and trackpad show circular touch markers in their own display planes. */
 .swipe{position:absolute;inset:0;z-index:2;pointer-events:none}
 .swipe canvas{position:absolute;inset:0;width:100%;height:100%}
 .swipe .contact{opacity:1;scale:.83}
@@ -215,21 +215,10 @@ main{overflow-x:clip}
 .scene[data-view=landscape] .swipe .contact{scale:.62}
 .tracking .swipe{visibility:hidden}
 .contact{position:absolute;left:50%;top:50%;opacity:0;pointer-events:none;z-index:1}
-.finger{position:absolute;width:6.6cqw;height:19cqw;top:-3.3cqw;left:-3.3cqw;
-  transform-origin:50% 3.3cqw;transform:rotate(-34deg);
-  border-radius:52% 48% 37% 38% / 19% 19% 50% 50%;
-  background:linear-gradient(90deg,#786adb 0%,#b6b1ff 20%,#d1d2ff 45%,#aca5ff 78%,#8176dd 100%);
-  border:.32cqw solid #ffffffdc;box-shadow:inset 0 .65cqw 1cqw #f4f8ff8c,0 .75cqw 1.2cqw #241a7175;
-  -webkit-mask-image:linear-gradient(#000 46%,transparent 100%);mask-image:linear-gradient(#000 46%,transparent 100%)}
-.finger:before{content:"";position:absolute;inset:1.15cqw .77cqw auto;height:5.1cqw;border-radius:50% 50% 42% 42%;
-  background:linear-gradient(145deg,#fafaffbf,#d4ceff63);box-shadow:inset 0 .4cqw .3cqw #fff8,0 .1cqw .32cqw #514c9c66}
-.finger+.finger{display:none;left:3.52cqw;top:-5.5cqw;transform:rotate(-30deg)}
-.contact.pair .finger+.finger{display:block}
 .contact:before,.contact:after{position:absolute;content:"";width:8cqw;height:8cqw;border:.4cqw solid #fff;border-radius:50%;translate:-50% -50%;background:#6861ed63;box-shadow:0 0 0 .35cqw #6759eb9c,0 0 3.2cqw 2.2cqw #57a9ff73}
 .contact:after{display:none;left:6.82cqw;top:-2.2cqw;z-index:-1}
 .contact.pair:after{display:block}
 .clicking .contact:before{scale:1.33;background:#5d69fdac}
-.clicking .finger{scale:1.12 .94}
 .scene[data-view] .shortcut{background:#08080ae6;box-shadow:inset 0 0 0 .17cqw #ffffffbf,0 .3cqw 1cqw #18143066;width:6.9cqw;height:6.9cqw;border-radius:2.1cqw;right:5.5cqw;bottom:5.5cqw}
 .scene[data-view=book] .shortcut,.scene[data-view=landscape] .shortcut{width:5.2cqw;height:5.2cqw;right:4cqw;bottom:4cqw;border-radius:1.6cqw}
 .scene[data-view=portrait] .shortcut{width:5cqw;height:5cqw;right:4cqw;bottom:4cqw;border-radius:1.5cqw}
@@ -284,6 +273,8 @@ footer{height:140px;gap:24px}footer .brand{margin-right:auto}.reading{max-width:
 /* Demonstration gestures stay in the coordinate space of the folded screen. */
 .scene[data-view] .screen .desktop .cursor{z-index:4;translate:-10% -7%;transform-origin:10% 7%;transition:opacity .28s,left .13s,top .13s,scale .15s}
 .scene[data-view] .running .screen .desktop .cursor{transition:opacity .28s,left .62s cubic-bezier(.4,0,.16,1),top .59s cubic-bezier(.52,0,.18,1),scale .13s}
+/* The playhead supplies every position in laptop mode, including during scrolling. */
+.scene[data-view=laptop] .stage .lid .desktop:first-child .cursor{transition:opacity .28s,scale .13s}
 .stage.clicking .cursor{scale:.72}
 
 .shortcut.pressed{background:#7963ff}
