@@ -143,7 +143,9 @@ def main():
                 (SITE / (url.path.lstrip("/") or "index.html")).is_file(), f"Invalid {field}")
     pricing = json.loads((RELEASE / "pricing.json").read_text())
     require(pricing["purchase"] == "paid-download" and pricing["baseTerritory"] == "GBR"
-            and pricing["price"] == "0.99" and pricing["currency"] == "GBP"
+            and pricing["price"] == "2.99" and pricing["currency"] == "GBP"
+            and pricing["usPrice"] == {"territory":"USA","currency":"USD","price":"2.99"}
+            and pricing["macCompanion"]["purchase"] == "free"
             and pricing["availability"] == "all eligible territories"
             and not pricing["subscriptions"] and not pricing["inAppPurchases"], "Check paid download plan")
     email = data["supportEmail"]

@@ -5,11 +5,11 @@ import SwiftUI
 
 struct TellLaptopIntent: LiveActivityIntent {
     static var title: LocalizedStringResource = "Tell Laptop Mode"
-    static var description = IntentDescription("Run a task on the connected Mac using Laptop Mode Actions. For requests to type or dictate text into the focused Mac app, use Type with Laptop Mode.")
+    static var description = IntentDescription("Run a task on the connected computer using Laptop Mode Actions. For requests to type or dictate text into the focused app, use Type with Laptop Mode.")
     static var openAppWhenRun: Bool = false
     static var authenticationPolicy: IntentAuthenticationPolicy = .requiresLocalDeviceAuthentication
 
-    @Parameter(title: "Instruction", description: "The task to perform on the Mac, excluding the invocation of Laptop Mode.", requestValueDialog: "What should your Mac do?")
+    @Parameter(title: "Instruction", description: "The task to perform on the computer, excluding the invocation of Laptop Mode.", requestValueDialog: "What should your computer do?")
     var instruction: String
 
     @MainActor func perform() async throws -> some IntentResult & ProvidesDialog & ReturnsValue<String> {
@@ -20,11 +20,11 @@ struct TellLaptopIntent: LiveActivityIntent {
 
 struct TypeWithLaptopIntent: LiveActivityIntent {
     static var title: LocalizedStringResource = "Type with Laptop Mode"
-    static var description = IntentDescription("Type the dictated sentence in the active Mac app and press Return once. Use when asked to type with Laptop Mode or tell Laptop Mode to type.")
+    static var description = IntentDescription("Type the dictated sentence in the active app on the connected computer and press Return once. Use when asked to type with Laptop Mode or tell Laptop Mode to type.")
     static var openAppWhenRun: Bool = false
     static var authenticationPolicy: IntentAuthenticationPolicy = .requiresLocalDeviceAuthentication
 
-    @Parameter(title: "Text", description: "The exact words to type after the command. For “Tell Laptop Mode to type hello there”, the text is “hello there”. Preserve the sentence without rewriting it.", requestValueDialog: "What should I type on your Mac?")
+    @Parameter(title: "Text", description: "The exact words to type after the command. For “Tell Laptop Mode to type hello there”, the text is “hello there”. Preserve the sentence without rewriting it.", requestValueDialog: "What should I type on your computer?")
     var text: String
 
     @MainActor func perform() async throws -> some IntentResult & ProvidesDialog & ReturnsValue<String> {

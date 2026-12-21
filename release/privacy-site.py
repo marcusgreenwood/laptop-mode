@@ -16,3 +16,6 @@ for block in text[1:]:
     parts.append(f"<p>{escape(body if sep else head)}</p>")
 parts.append('</main><footer class="wrap"><a href="index.html">Home</a><a href="support.html">Support</a><a href="licences.html">Licences</a><a href="https://github.com/marcusgreenwood/laptop-mode">GitHub</a></footer></body></html>')
 (root / "site/privacy.html").write_text("\n".join(parts) + "\n")
+
+from social import refresh
+refresh("privacy")

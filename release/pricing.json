@@ -1,12 +1,21 @@
 {
-  "product": "Laptop Mode",
+  "product": "Laptop Mode for iPhone",
   "purchase": "paid-download",
   "baseTerritory": "GBR",
   "currency": "GBP",
-  "price": "0.99",
+  "price": "2.99",
   "availability": "all eligible territories",
   "otherTerritories": "Apple automatically equalised prices",
   "subscriptions": [],
   "inAppPurchases": [],
-  "status": "requested, pending App Store Connect"
+  "status": "price schedule saved in App Store Connect",
+  "usPrice": {
+    "territory": "USA",
+    "currency": "USD",
+    "price": "2.99"
+  },
+  "macCompanion": {
+    "purchase": "free",
+    "distribution": "https://laptopmode.ubio.dev/"
+  }
 }
